@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Светлина — Подготовка за тест</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+:root {
+  --bg: #0c0e1a;
+  --card-bg: #161830;
+  --card-hover: #1e2148;
+  --surface: #1a1d3a;
+  --text: #e8e9f0;
+  --text-dim: #8b8ea8;
+  --accent: #7c6ef0;
+  --accent-glow: rgba(124,110,240,0.25);
+  --success: #4ade80;
+  --error: #f87171;
+  --warning: #fbbf24;
+  --spectrum: linear-gradient(90deg, #ff4444, #ff8800, #ffdd00, #44ff44, #00ccff, #4444ff, #8800ff);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+html { font-size: 16px; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+.app-header {
+  padding: 24px 20px 16px;
+  text-align: center;
+  position: relative;
+}
+.app-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  background: var(--spectrum);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+}
+.app-header .subtitle {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar-wrap {
+  padding: 0 20px 16px;
+}
+.progress-bar-outer {
+  height: 6px;
+  background: var(--surface);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-bar-inner {
+  height: 100%;
+  width: 0%;
+  background: var(--spectrum);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+.progress-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* ===== TOPIC CARDS GRID ===== */
+.topics-grid {
+  padding: 0 16px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.topic-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+.topic-card:active {
+  transform: scale(0.98);
+  background: var(--card-hover);
+}
+.topic-card.completed {
+  border-color: var(--success);
+}
+.topic-card.completed::after {
+  content: '✓';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--success);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.topic-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.topic-card .topic-info { flex: 1; padding-right: 20px; }
+.topic-card .topic-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+.topic-card .topic-desc {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+/* icon backgrounds */
+.ic-1 { background: rgba(255,68,68,0.15); }
+.ic-2 { background: rgba(255,136,0,0.15); }
+.ic-3 { background: rgba(255,221,0,0.15); }
+.ic-4 { background: rgba(68,255,68,0.15); }
+.ic-5 { background: rgba(0,204,255,0.15); }
+.ic-6 { background: rgba(68,68,255,0.15); }
+.ic-7 { background: rgba(136,0,255,0.15); }
+.ic-8 { background: rgba(255,68,200,0.15); }
+
+/* ===== TOPIC PAGE ===== */
+.topic-page {
+  display: none;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+.topic-page.active { display: block; }
+
+.topic-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.back-btn {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: none;
+  color: var(--text);
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.back-btn:active { background: var(--card-hover); }
+.topic-header h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  flex: 1;
+}
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 0 20px;
+  margin-bottom: 16px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 10px 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-dim);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+.tab-btn:active { transform: scale(0.96); }
+
+.tab-content { display: none; padding: 0 20px; }
+.tab-content.active { display: block; }
+
+/* ===== THEORY STYLES ===== */
+.theory-section {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 12px;
+}
+.theory-section h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+.theory-section p, .theory-section li {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.theory-section ul {
+  list-style: none;
+  padding-left: 0;
+}
+.theory-section ul li::before {
+  content: '▸ ';
+  color: var(--accent);
+}
+.key-point {
+  background: rgba(124,110,240,0.1);
+  border-left: 3px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 10px 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* ===== FORMULA STYLES ===== */
+.formula-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 10px;
+}
+.formula-card .f-name {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.formula-card .f-expr {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 10px;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  font-family: 'Georgia', serif;
+  letter-spacing: 1px;
+}
+.formula-card .f-desc {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* ===== TASK / QUIZ STYLES ===== */
+.task-block {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 12px;
+}
+.task-block h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.task-block p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.task-block .task-label {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* quiz options */
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.quiz-opt {
+  padding: 12px 16px;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1.4;
+}
+.quiz-opt:active { transform: scale(0.98); }
+.quiz-opt.selected { border-color: var(--accent); background: var(--accent-glow); }
+.quiz-opt.correct { border-color: var(--success); background: rgba(74,222,128,0.1); }
+.quiz-opt.wrong { border-color: var(--error); background: rgba(248,113,113,0.1); }
+
+.quiz-explanation {
+  display: none;
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: rgba(124,110,240,0.08);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.quiz-explanation.visible { display: block; }
+
+/* numeric input task */
+.task-input-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.task-input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--surface);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: 'Nunito', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.task-input:focus { border-color: var(--accent); }
+.task-check-btn {
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.task-check-btn:active { transform: scale(0.96); }
+
+.task-result {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: none;
+}
+.task-result.correct { color: var(--success); display: block; }
+.task-result.wrong { color: var(--error); display: block; }
+
+/* solution reveal */
+.solution-toggle {
+  margin-top: 10px;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.solution-toggle:active { background: var(--accent-glow); }
+.solution-body {
+  display: none;
+  margin-top: 10px;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+.solution-body.visible { display: block; }
+
+/* ===== DONE BUTTON ===== */
+.mark-done-btn {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--success);
+  color: #0c0e1a;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+.mark-done-btn:active { transform: scale(0.97); }
+.mark-done-btn.done {
+  background: var(--surface);
+  color: var(--success);
+}
+
+/* ===== EASTER EGG ===== */
+.easter-egg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(12,14,26,0.95);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+.easter-egg.visible {
+  display: flex;
+}
+.egg-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 30px 24px;
+  text-align: center;
+  max-width: 320px;
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 40px var(--accent-glow);
+  animation: eggPop 0.4s ease;
+}
+@keyframes eggPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.egg-card .egg-emoji { font-size: 2.5rem; margin-bottom: 12px; }
+.egg-card .egg-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.egg-card .egg-close {
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.topic-card { animation: fadeUp 0.35s ease both; }
+.topic-card:nth-child(1) { animation-delay: 0.03s; }
+.topic-card:nth-child(2) { animation-delay: 0.06s; }
+.topic-card:nth-child(3) { animation-delay: 0.09s; }
+.topic-card:nth-child(4) { animation-delay: 0.12s; }
+.topic-card:nth-child(5) { animation-delay: 0.15s; }
+.topic-card:nth-child(6) { animation-delay: 0.18s; }
+.topic-card:nth-child(7) { animation-delay: 0.21s; }
+.topic-card:nth-child(8) { animation-delay: 0.24s; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ===== MAIN SCREEN ===== -->
+<div id="mainScreen">
+  <div class="app-header">
+    <h1>✦ Светлина ✦</h1>
+    <div class="subtitle">Подготовка за тест по физика</div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" id="progressBar"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">0 / 8 теми</div>
+  </div>
+
+  <div class="topics-grid" id="topicsGrid">
+    <!-- Cards injected by JS -->
+  </div>
+</div>
+
+<!-- ===== TOPIC PAGES ===== -->
+<div id="topicPages"></div>
+
+<!-- ===== EASTER EGG ===== -->
+<div class="easter-egg" id="easterEgg">
+  <div class="egg-card">
+    <div class="egg-emoji">🐱✨</div>
+    <div class="egg-text">
+      Лирра, ти си по-ярка от всяка светлина в тази тема! Алтаир е горд с теб. Ще се справиш с този тест лесно — вярвам в теб! 💜
+    </div>
+    <button class="egg-close" onclick="closeEgg()">💜</button>
+  </div>
+</div>
+
+<script>
+// ===== TOPICS DATA =====
+const topics = [
+  {
+    id: 0,
+    icon: '🪞',
+    iconClass: 'ic-1',
+    title: 'Отражение и пречупване',
+    desc: 'Закони, показател на пречупване',
+    theory: `
+      <div class="theory-section">
+        <h3>Отражение на светлината</h3>
+        <p>Когато светлинен лъч попадне върху гладка повърхност (огледало), той се отразява. При отражението се спазват два закона:</p>
+        <ul>
+          <li>Падащият лъч, отразеният лъч и нормалата лежат в една равнина.</li>
+          <li>Ъгълът на падане е равен на ъгъла на отражение: <strong>α = α'</strong></li>
+        </ul>
+        <div class="key-point">Законите на отражение важат и за плоски, и за сферични огледала.</div>
+      </div>
+
+      <div class="theory-section">
+        <h3>Пречупване на светлината</h3>
+        <p>Когато светлината преминава от една прозрачна среда в друга, тя променя посоката си. Това явление се нарича пречупване.</p>
+        <ul>
+          <li>Падащият лъч, пречупеният лъч и нормалата лежат в една равнина.</li>
+          <li>Отношението на синусите на ъгъла на падане и ъгъла на пречупване е постоянно (закон на Снелиус): <strong>n₁ · sin α = n₂ · sin β</strong></li>
+        </ul>
+        <p><strong>Абсолютен показател на пречупване (n)</strong> — отношението на скоростта на светлината във вакуум (c) към скоростта на светлината в средата (v): <strong>n = c / v</strong></p>
+      </div>
+
+      <div class="theory-section">
+        <h3>Пълно вътрешно отражение</h3>
+        <p>Когато светлината преминава от оптически по-плътна среда към по-рядка (например от стъкло към въздух), при определен ъгъл — <strong>граничен ъгъл (α<sub>гр</sub>)</strong> — пречупеният лъч се плъзга по границата.</p>
+        <p>При ъгли по-големи от граничния, светлината изобщо не преминава и се отразява напълно обратно — това е <strong>пълно вътрешно отражение</strong>.</p>
+        <div class="key-point">Пълното вътрешно отражение е в основата на оптичните влакна (фибри), използвани в телекомуникациите и медицината.</div>
+      </div>
+    `,
+    formulas: `
+      <div class="formula-card">
+        <div class="f-name">Закон на Снелиус</div>
+        <div class="f-expr">n₁ · sin α = n₂ · sin β</div>
+        <div class="f-desc">n₁, n₂ — показатели на пречупване на двете среди; α — ъгъл на падане; β — ъгъл на пречупване</div>
+      </div>
+      <div class="formula-card">
+        <div class="f-name">Показател на пречупване</div>
+        <div class="f-expr">n = c / v</div>
+        <div class="f-desc">c = 3·10⁸ m/s — скорост на светлината във вакуум; v — скорост в средата</div>
+      </div>
+      <div class="formula-card">
+        <div class="f-name">Граничен ъгъл за пълно вътрешно отражение</div>
+        <div class="f-expr">sin α<sub>гр</sub> = n₂ / n₁</div>
+        <div class="f-desc">Важи когато n₁ > n₂ (светлината преминава от по-плътна към по-рядка среда)</div>
+      </div>
+    `,
+    tasks: [
+      {
+        type: 'quiz',
+        question: 'Светлинен лъч преминава от въздух (n = 1) в стъкло (n = 1,5). Как се променя скоростта на светлината?',
+        options: ['Увеличава се', 'Намалява се', 'Не се променя', 'Зависи от ъгъла на падане'],
+        correct: 1,
+        explanation: 'От n = c/v следва, че v = c/n. Тъй като n на стъклото е по-голямо, скоростта на светлината в стъклото е по-малка.'
+      },
+      {
+        type: 'numeric',
+        question: 'Светлинен лъч пада от въздух (n₁ = 1) върху стъкло с показател n₂ = 1,5 под ъгъл на падане α = 30°. Колко градуса е ъгълът на пречупване β? (закръглете до цяло число)',
+        answer: 19,
+        tolerance: 1,
+        solution: 'Използваме закона на Снелиус: n₁·sinα = n₂·sinβ\n1 · sin30° = 1,5 · sinβ\n0,5 = 1,5 · sinβ\nsinβ = 0,5 / 1,5 = 0,333\nβ = arcsin(0,333) ≈ 19,5° ≈ 19°'
+      },
+      {
+        type: 'quiz',
+        question: 'Граничният ъгъл за пълно вътрешно отражение между стъкло (n = 1,5) и въздух (n = 1) е приблизително:',
+        options: ['30°', '42°', '60°', '90°'],
+        correct: 1,
+        explanation: 'sin α_гр = n₂/n₁ = 1/1,5 = 0,667 → α_гр = arcsin(0,667) ≈ 42°'
+      }
+    ]
+  },
+  {
+    id: 1,
+    icon: '🌈',
+    iconClass: 'ic-2',
+    title: 'Дисперсия на светлината',
+    desc: 'Спектър, опит на Нютон',
+    theory: `
+      <div class="theory-section">
+        <h3>Какво е дисперсия?</h3>
+        <p><strong>Дисперсия на светлината</strong> — разлагане на бялата светлина на цветовете на спектъра при преминаване през прозрачно тяло (например призма).</p>
+        <p>Причината за дисперсията е, че показателят на пречупване зависи от дължината на вълната (цвета) на светлината: <strong>n = n(λ)</strong>.</p>
+      </div>
+
+      <div class="theory-section">
+        <h3>Опитът на Нютон (1666 г.)</h3>
+        <p>Нютон насочил тесен сноп бяла светлина през стъклена призма и получил цветна ивица — <strong>спектър</strong>. С втора призма той показал, че отделните цветове не се разлагат допълнително, а при обратно събиране отново дават бяла светлина.</p>
+        <div class="key-point">Спектърът съдържа 7 основни цвята: червен, оранжев, жълт, зелен, син, индиго, виолетов (от по-голяма към по-малка дължина на вълната).</div>
+      </div>
+
+      <div class="theory-section">
+        <h3>Важни факти</h3>
+        <ul>
+          <li>Червената светлина се пречупва най-малко (най-голяма λ, най-малко n).</li>
+          <li>Виолетовата светлина се пречупва най-много (най-малка λ, най-голямо n).</li>
+          <li>Дъгата е естествен пример за дисперсия — водните капки действат като малки призми.</li>
+        </ul>
+      </div>
+    `,
+    formulas: `
+      <div class="formula-card">
+        <div class="f-name">Дължина на вълната и честота</div>
+        <div class="f-expr">c = λ · ν</div>
+        <div class="f-desc">c — скорост на светлината; λ — дължина на вълната; ν — честота. Честотата не се променя при пречупване, а дължината на вълната — се променя.</div>
+      </div>
+      <div class="formula-card">
+        <div class="f-name">Видим спектър</div>
+        <div class="f-expr">λ ≈ 380 nm – 780 nm</div>
+        <div class="f-desc">Виолетов: ≈ 380–450 nm; Червен: ≈ 620–780 nm</div>
+      </div>
+    `,
+    tasks: [
+      {
+        type: 'quiz',
+        question: 'Коя светлина се пречупва най-силно при преминаване през стъклена призма?',
+        options: ['Червена', 'Жълта', 'Зелена', 'Виолетова'],
+        correct: 3,
+        explanation: 'Виолетовата светлина има най-малка дължина на вълната и съответно най-голям показател на пречупване в стъклото. Затова тя се отклонява най-много.'
+      },
+      {
+        type: 'quiz',
+        question: 'При преминаване на светлина от въздух в стъкло коя величина не се променя?',
+        options: ['Скорост', 'Дължина на вълната', 'Честота', 'Показател на пречупване'],
+        correct: 2,
+        explanation: 'Честотата на светлината остава постоянна при преминаване от една среда в друга. Променят се скоростта и дължината на вълната.'
+      },
+      {
+        type: 'quiz',
+        question: 'Дъгата се наблюдава, защото:',
+        options: ['Светлината се отразява от облаците', 'Водните капки разлагат бялата светлина (дисперсия)', 'Светлината се поляризира в атмосферата', 'Светлината се дифрагира около капките'],
+        correct: 1,
+        explanation: 'Дъгата е резултат от дисперсия на слънчевата светлина в дъждовните капки, съчетана с пречупване и пълно вътрешно отражение.'
+      }
+    ]
+  },
+  {
+    id: 2,
+    icon: '〰️',
+    iconClass: 'ic-3',
+    title: 'Интерференция',
+    desc: 'Кохерентност, максимуми и минимуми',
+    theory: `
+      <div class="theory-section">
+        <h3>Какво е интерференция?</h3>
+        <p><strong>Интерференция</strong> — наслагване (суперпозиция) на две или повече кохерентни вълни, при което в някои точки амплитудата се усилва (максимум), а в други — отслабва (минимум).</p>
+        <p>За да се наблюдава интерференция, вълните трябва да бъдат <strong>кохерентни</strong> — да имат еднаква честота и постоянна разлика във фазите.</p>
+      </div>
+
+      <div class="theory-section">
+        <h3>Опитът на Юнг (1801 г.)</h3>
+        <p>Томас Юнг насочил светлина през две тесни успоредни цепки. На екрана зад тях се появили редуващи се светли и тъмни ивици — <strong>интерференчни ивици</strong>.</p>
+        <div class="key-point">Светлите ивици (максимуми) се получават, когато оптичната разлика в хода е равна на цяло число дължини на вълната. Тъмните ивици (минимуми) — когато разликата е нечетно число полувълни.</div>
+      </div>
+
+      <div class="theory-section">
+        <h3>Условия</h3>
+        <ul>
+          <li>Максимум (светла ивица): Δ = k · λ, където k = 0, 1, 2, …</li>
+          <li>Минимум (тъмна ивица): Δ = (2k + 1) · λ/2</li>
+          <li>Δ — разлика в хода (оптичен път) на двете вълни</li>
+        </ul>
+      </div>
+    `,
+    formulas: `
+      <div class="formula-card">
+        <div class="f-name">Условие за максимум (светла ивица)</div>
+        <div class="f-expr">Δ = k · λ</div>
+        <div class="f-desc">k = 0, ±1, ±2, … — ред на максимума; λ — дължина на вълната; Δ — разлика в хода</div>
+      </div>
+      <div class="formula-card">
+        <div class="f-name">Условие за минимум (тъмна ивица)</div>
+        <div class="f-expr">Δ = (2k + 1) · λ / 2</div>
+        <div class="f-desc">k = 0, 1, 2, … — номер на минимума</div>
+      </div>
+      <div class="formula-card">
+        <div class="f-name">Разстояние между ивиците (опит на Юнг)</div>
+        <div class="f-expr">Δx = λ · L / d</div>
+        <div class="f-desc">L — разстояние от цепките до екрана; d — разстояние между цепките</div>
+      </div>
+    `,
+    tasks: [
+      {
+        type: 'quiz',
+        question: 'При опита на Юнг разстоянието между цепките се намалява два пъти. Как ще се промени разстоянието между интерференчните ивици?',
+        options: ['Ще се намали 2 пъти', 'Няма да се промени', 'Ще се увеличи 2 пъти', 'Ще се увеличи 4 пъти'],
+        correct: 2,
+        explanation: 'От формулата Δx = λL/d, ако d намалее 2 пъти, Δx ще се увеличи 2 пъти. Ивиците ще станат по-широки и по-раздалечени.'
+      },
+      {
+        type: 'numeric',
+        question: 'Две кохерентни вълни с λ = 600 nm интерферират. Разликата в хода е Δ = 1200 nm. Каква ивица се наблюдава — светла или тъмна? (въведете 1 за светла, 0 за тъмна)',
+        answer: 1,
+        tolerance: 0,
+        solution: 'Проверяваме: Δ/λ = 1200/600 = 2 — цяло число.\nСледователно Δ = 2λ — изпълнено е условието за максимум (k = 2).\nНаблюдава се светла ивица.'
+      },
+      {
+        type: 'quiz',
+        question: 'Какво е необходимо условие за наблюдаване на интерференция?',
+        options: ['Източниците да имат различни честоти', 'Източниците да бъдат кохерентни', 'Светлината да е бяла', 'Източниците да имат различна амплитуда'],
+        correct: 1,
+        explanation: 'За устойчива интерференчна картина вълните трябва да бъдат кохерентни — с еднаква честота и постоянна разлика във фазите.'
+      }
+    ]
+  },
+  {
+    id: 3,
+    icon: '🌊',
+    iconClass: 'ic-4',
+    title: 'Дифракция',
+    desc: 'Принцип на Хюйгенс, огъване на светлината',
+    theory: `
+      <div class="theory-section">
+        <h3>Какво е дифракция?</h3>
+        <p><strong>Дифракция</strong> — огъване на вълните около препятствия или при преминаване през тесни отвори. Светлината заобикаля ръбовете на предметите и навлиза в областта на геометричната сянка.</p>
+        <p>Дифракция се наблюдава добре, когато размерите на препятствието (или отвора) са съизмерими с дължината на вълната.</p>
+      </div>
+
+      <div class="theory-section">
+        <h3>Принцип на Хюйгенс-Френел</h3>
+        <p>Всяка точка от вълновия фронт е източник на вторични сферични вълни. Резултатната вълна е суперпозиция на всички вторични вълни.</p>
+        <div class="key-point">Този принцип обяснява както прякото разпространение на светлината, така и дифракцията.</div>
+      </div>
+
+      <div class="theory-section">
+        <h3>Дифракция от една цепка</h3>
+        <p>Когато монохроматична светлина преминава през тесна цепка с ширина <strong>a</strong>, на екрана се получава дифракционна картина — ярка централна ивица, заобиколена от по-слаби странични ивици.</p>
+        <ul>
+          <li>Минимуми: a · sin θ = k · λ, където k = ±1, ±2, …</li>
+          <li>Централният максимум е два пъти по-широк от страничните.</li>
+        </ul>
+      </div>
+    `,
+    formulas: `
+      <div class="formula-card">
+        <div class="f-name">Условие за минимум при дифракция от цепка</div>
+        <div class="f-expr">a · sin θ = k · λ</div>
+        <div class="f-desc">a — ширина на цепката; θ — ъгъл на дифракция; k = ±1, ±2, … (k ≠ 0); λ — дължина на вълната</div>
+      </div>
+      <div class="formula-card">
+        <div class="f-name">Условие за добра дифракция</div>
+        <div class="f-expr">a ≈ λ</div>
+        <div class="f-desc">Дифракцията е най-добре изразена, когато размерите на отвора/препятствието са от порядъка на дължината на вълната</div>
+      </div>
+    `,
+    tasks: [
+      {
+        type: 'quiz',
+        question: 'Кога дифракцията на светлината е най-добре изразена?',
+        options: ['Когато отворът е много по-голям от λ', 'Когато отворът е съизмерим с λ', 'Когато отворът е много по-малък от λ', 'Дифракцията не зависи от размера на отвора'],
+        correct: 1,
+        explanation: 'Дифракцията е най-ясно изразена, когато размерите на препятствието/отвора са от порядъка на дължината на вълната (a ≈ λ).'
+      },
+      {
+        type: 'quiz',
+        question: 'При дифракция от една цепка, централният максимум е:',
+        options: ['Равен по ширина на страничните', 'По-тесен от страничните', 'Два пъти по-широк от страничните', 'Три пъти по-широк от страничните'],
+        correct: 2,
+        explanation: 'Централният максимум при дифракция от една цепка е два пъти по-широк от всеки от страничните максимуми.'
+      },
+      {
+        type: 'quiz',
+        question: 'Дифракцията доказва, че светлината е:',
+        options: ['Поток от частици', 'Вълна', 'Електромагнитно поле', 'Топлинно излъчване'],
+        correct: 1,
+        explanation: 'Дифракцията е типично вълново явление — огъване на вълните около препятствия. Тя е едно от доказателствата за вълновата природа на светлината.'
+      }
+    ]
+  },
+  {
+    id: 4,
+    icon: '📏',
+    iconClass: 'ic-5',
+    title: 'Дифракционна решетка',
+    desc: 'Формула, редове, приложения',
+    theory: `
+      <div class="theory-section">
+        <h3>Какво е дифракционна решетка?</h3>
+        <p><strong>Дифракционна решетка</strong> — оптичен елемент, състоящ се от голям брой успоредни, равноотстоящи цепки (или линии). Обикновено има от стотици до хиляди цепки на милиметър.</p>
+        <p><strong>Период на решетката (d)</strong> — разстоянието между две съседни цепки. Ако N е броят на цепките на 1 mm: d = 1/N mm.</p>
+      </div>
+
+      <div class="theory-section">
+        <h3>Как работи?</h3>
+        <p>Светлината преминава през всички цепки и дифрагира. Вълните от различните цепки интерферират помежду си. В определени посоки те се усилват (конструктивна интерференция) и на екрана се виждат ярки ивици — <strong>максимуми</strong>.</p>
+        <div class="key-point">Формула на дифракционната решетка: d · sin θ = k · λ, където k = 0, 1, 2, … — ред на максимума.</div>
+      </div>
+
+      <div class="theory-section">
+        <h3>Приложения</h3>
+        <ul>
+          <li>Спектроскопия — анализ на спектрите на звезди, лампи, химични вещества</li>
+          <li>Определяне на дължината на вълната на светлината</li>
+          <li>CD/DVD дискове — действат като дифракционна решетка и разлагат светлината на цветове</li>
+        </ul>
+      </div>
+    `,
+    formulas: `
+      <div class="formula-card">
+        <div class="f-name">Основна формула на дифракционната решетка</div>
+        <div class="f-expr">d · sin θ = k · λ</div>
+        <div class="f-desc">d — период на решетката; θ — ъгъл на дифракция; k = 0, ±1, ±2, … — ред на максимума; λ — дължина на вълната</div>
+      </div>
+      <div class="formula-card">
+        <div class="f-name">Период на решетката</div>
+        <div class="f-expr">d = 1 / N</div>
+        <div class="f-desc">N — брой цепки на единица дължина (например на mm или на m)</div>
+      </div>
+      <div class="formula-card">
+        <div class="f-name">Максимален ред на дифракция</div>
+        <div class="f-expr">k<sub>max</sub> = d / λ</div>
+        <div class="f-desc">Тъй като sin θ ≤ 1, максималният ред на спектъра е k_max = [d/λ] (цялата част)</div>
+      </div>
+    `,
+    tasks: [
+      {
+        type: 'numeric',
+        question: 'Дифракционна решетка има 500 цепки на mm. Колко е периодът на решетката в μm (микрометри)?',
+        answer: 2,
+        tolerance: 0,
+        solution: 'd = 1/N = 1/500 mm = 0,002 mm = 2 μm'
+      },
+      {
+        type: 'numeric',
+        question: 'Дифракционна решетка с период d = 4 μm се осветява с монохроматична светлина. Максимум от 1-ви ред се наблюдава под ъгъл θ, при който sin θ = 0,15. Колко nm е дължината на вълната?',
+        answer: 600,
+        tolerance: 0,
+        solution: 'От формулата d·sinθ = k·λ:\nλ = d·sinθ / k = 4·10⁻⁶ · 0,15 / 1\nλ = 0,6·10⁻⁶ m = 600 nm'
+      },
+      {
+        type: 'quiz',
+        question: 'CD диск в слънчева светлина блести в различни цветове, защото:',
+        options: ['Повърхността му е боядисана', 'Действа като дифракционна решетка', 'Светлината се поляризира', 'Повърхността излъчва топлина'],
+        correct: 1,
+        explanation: 'Пътечките върху CD/DVD диска са много близко една до друга и действат като дифракционна решетка, разлагайки бялата светлина на спектър.'
+      }
+    ]
+  },
+  {
+    id: 5,
+    icon: '🔥',
+    iconClass: 'ic-6',
+    title: 'Топлинно излъчване',
+    desc: 'Черно тяло, закони на Вин и Стефан-Болцман',
+    theory: `
+      <div class="theory-section">
+        <h3>Какво е топлинно излъчване?</h3>
+        <p><strong>Топлинно (термично) излъчване</strong> — електромагнитно излъчване, което всяко тяло с температура над абсолютната нула изпраща заради топлинното движение на частиците в него.</p>
+        <p>С повишаване на температурата:</p>
+        <ul>
+          <li>Увеличава се общата излъчена енергия.</li>
+          <li>Максимумът на спектъра се измества към по-къси дължини на вълната (по-висока честота).</li>
+        </ul>
+      </div>
+
+      <div class="theory-section">
+        <h3>Абсолютно черно тяло</h3>
+        <p><strong>Абсолютно черно тяло (АЧТ)</strong> — идеализиран обект, който поглъща изцяло всяко падащо върху него излъчване, независимо от дължината на вълната. То е и най-добрият излъчвател при дадена температура.</p>
+        <div class="key-point">Слънцето, звездите и нажежените метали приблизително се описват като абсолютно черно тяло.</div>
+      </div>
+
+      <div class="theory-section">
+        <h3>Ултравиолетовата катастрофа</h3>
+        <p>Класическата физика предсказвала безкрайно голяма енергия на излъчване при къси дължини на вълната — нещо, което не се наблюдава. Планк решил проблема (1900 г.), като предположил, че енергията се излъчва на порции — <strong>кванти</strong>.</p>
+      </div>
+    `,
+    formulas: `
+      <div class="formula-card">
+        <div class="f-name">Закон на Вин (за изместването)</div>
+        <div class="f-expr">λ<sub>max</sub> · T = b</div>
+        <div class="f-desc">λ_max — дължината на вълната с максимална интензивност; T — абсолютна температура (K); b = 2,9·10⁻³ m·K — константа на Вин</div>
+      </div>
+      <div class="formula-card">
+        <div class="f-name">Закон на Стефан-Болцман</div>
+        <div class="f-expr">E = σ · T⁴</div>
+        <div class="f-desc">E — излъчена енергия на единица площ; σ = 5,67·10⁻⁸ W/(m²·K⁴) — константа на Стефан-Болцман; T — абсолютна температура</div>
+      </div>
+      <div class="formula-card">
+        <div class="f-name">Хипотеза на Планк</div>
+        <div class="f-expr">E = h · ν</div>
+        <div class="f-desc">Енергията се излъчва на кванти; h = 6,63·10⁻³⁴ J·s — константа на Планк; ν — честота</div>
+      </div>
+    `,
+    tasks: [
+      {
+        type: 'numeric',
+        question: 'Максимумът на излъчване на звезда е при λ_max = 580 nm. Каква е повърхностната температура на звездата в келвини? (b = 2,9·10⁻³ m·K, закръглете до стотици)',
+        answer: 5000,
+        tolerance: 100,
+        solution: 'От закона на Вин: T = b / λ_max\nT = 2,9·10⁻³ / 580·10⁻⁹\nT = 2,9·10⁻³ / 5,8·10⁻⁷\nT = 5000 K'
+      },
+      {
+        type: 'quiz',
+        question: 'Ако температурата на тяло се удвои, колко пъти се увеличава излъчената енергия?',
+        options: ['2 пъти', '4 пъти', '8 пъти', '16 пъти'],
+        correct: 3,
+        explanation: 'Според закона на Стефан-Болцман: E = σT⁴. Ако T → 2T, тогава E → σ(2T)⁴ = 16σT⁴. Енергията се увеличава 16 пъти.'
+      },
+      {
+        type: 'quiz',
+        question: 'При нагряване на метал той последователно свети в червено, после оранжево, после бяло. Това е защото:',
+        options: ['Металът излъчва различни химични вещества', 'С повишаване на T максимумът на излъчване се измества към по-къси λ', 'Въздухът около метала се нагрява', 'Металът поглъща различни цветове'],
+        correct: 1,
+        explanation: 'Това е пряко следствие от закона на Вин: с повишаване на температурата максимумът на излъчване се измества от дългите (червени) към късите (сини/виолетови) дължини на вълната.'
+      }
+    ]
+  },
+  {
+    id: 6,
+    icon: '⚡',
+    iconClass: 'ic-7',
+    title: 'Фотоелектричен ефект',
+    desc: 'Закони, прагова честота',
+    theory: `
+      <div class="theory-section">
+        <h3>Какво е фотоелектричен ефект?</h3>
+        <p><strong>Фотоелектричен ефект (фотоефект)</strong> — изтръгване на електрони от повърхността на метал под действието на светлина.</p>
+        <p>Открит от Хайнрих Херц (1887 г.) и изследван подробно от Столетов и Ленард.</p>
+      </div>
+
+      <div class="theory-section">
+        <h3>Закони на фотоефекта</h3>
+        <ul>
+          <li><strong>Първи закон:</strong> Фототокът (броят на изтръгнатите електрони) е пропорционален на интензивността на падащата светлина.</li>
+          <li><strong>Втори закон:</strong> Максималната кинетична енергия на фотоелектроните зависи от честотата на светлината и не зависи от нейната интензивност.</li>
+          <li><strong>Трети закон:</strong> За всеки метал съществува минимална честота (<strong>прагова честота ν₀</strong>), под която фотоефект не се наблюдава, независимо от интензивността на светлината.</li>
+        </ul>
+        <div class="key-point">Класическата вълнова теория НЕ може да обясни втория и третия закон на фотоефекта. Обяснението е дадено от Айнщайн с помощта на понятието фотон.</div>
+      </div>
+    `,
+    formulas: `
+      <div class="formula-card">
+        <div class="f-name">Прагова честота</div>
+        <div class="f-expr">ν₀ = A / h</div>
+        <div class="f-desc">A — отделителна работа на метала; h — константа на Планк. Фотоефект има само при ν ≥ ν₀.</div>
+      </div>
+      <div class="formula-card">
+        <div class="f-name">Прагова дължина на вълната</div>
+        <div class="f-expr">λ₀ = c / ν₀ = h·c / A</div>
+        <div class="f-desc">Максималната дължина на вълната, при която фотоефект все още се наблюдава.</div>
+      </div>
+    `,
+    tasks: [
+      {
+        type: 'quiz',
+        question: 'Увеличаването на интензивността на светлината (при постоянна честота) води до:',
+        options: ['Увеличаване на кинетичната енергия на електроните', 'Увеличаване на броя на изтръгнатите електрони', 'Намаляване на праговата честота', 'Няма ефект'],
+        correct: 1,
+        explanation: 'Според първия закон на фотоефекта, интензивността влияе на броя изтръгнати електрони (фототока), но НЕ на тяхната кинетична енергия.'
+      },
+      {
+        type: 'quiz',
+        question: 'Ултравиолетова светлина изтръгва електрони от цинкова пластина. Ако я заменим с червена светлина с по-голяма интензивност, какво ще стане?',
+        options: ['Ще се изтръгнат повече електрони', 'Ще се изтръгнат по-бързи електрони', 'Фотоефект няма да има', 'Ще се наблюдава по-силен фотоефект'],
+        correct: 2,
+        explanation: 'Червената светлина има по-ниска честота от ултравиолетовата. Ако честотата е под праговата за цинка, фотоефект няма да има, независимо колко интензивна е светлината.'
+      },
+      {
+        type: 'quiz',
+        question: 'Фотоефектът доказва, че светлината има:',
+        options: ['Само вълнови свойства', 'Само корпускулярни свойства', 'И вълнови, и корпускулярни свойства', 'Нито вълнови, нито корпускулярни свойства'],
+        correct: 2,
+        explanation: 'Фотоефектът е доказателство за корпускулярната природа на светлината (тя се държи като поток от частици — фотони). Заедно с дифракцията и интерференцията (вълнови явления) това показва двойствената природа на светлината.'
+      }
+    ]
+  },
+  {
+    id: 7,
+    icon: '💡',
+    iconClass: 'ic-8',
+    title: 'Фотони. Обяснение на фотоефекта',
+    desc: 'Уравнение на Айнщайн, енергия на фотон',
+    theory: `
+      <div class="theory-section">
+        <h3>Какво е фотон?</h3>
+        <p><strong>Фотон</strong> — квант (порция) на електромагнитното поле. Светлината се състои от отделни фотони, всеки от които има определена енергия и импулс.</p>
+        <ul>
+          <li>Фотонът няма маса в покой (m₀ = 0).</li>
+          <li>Движи се винаги със скоростта на светлината c.</li>
+          <li>Енергията му зависи от честотата: E = hν.</li>
+        </ul>
+      </div>
+
+      <div class="theory-section">
+        <h3>Уравнение на Айнщайн за фотоефекта (1905 г.)</h3>
+        <p>Айнщайн обяснил фотоефекта, като приел, че светлината се поглъща на цели фотони. Енергията на един фотон се разделя на:</p>
+        <ul>
+          <li><strong>Отделителна работа A</strong> — минималната енергия, нужна за изтръгване на електрон от метала.</li>
+          <li><strong>Кинетична енергия E<sub>k</sub></strong> на изтръгнатия електрон.</li>
+        </ul>
+        <div class="key-point">Уравнение на Айнщайн: hν = A + E<sub>k,max</sub><br>Ако hν < A → фотоефект няма.</div>
+      </div>
+
+      <div class="theory-section">
+        <h3>Корпускулярно-вълнов дуализъм</h3>
+        <p>Светлината има двойствена природа — понякога се проявява като вълна (дифракция, интерференция), понякога като поток от частици — фотони (фотоефект).</p>
+        <p>Де Бройл (1924 г.) предположил, че и материалните частици (електрони и др.) имат вълнови свойства.</p>
+      </div>
+    `,
+    formulas: `
+      <div class="formula-card">
+        <div class="f-name">Енергия на фотон</div>
+        <div class="f-expr">E = h · ν = h · c / λ</div>
+        <div class="f-desc">h = 6,63·10⁻³⁴ J·s; ν — честота; λ — дължина на вълната; c — скорост на светлината</div>
+      </div>
+      <div class="formula-card">
+        <div class="f-name">Уравнение на Айнщайн за фотоефекта</div>
+        <div class="f-expr">h · ν = A + E<sub>k,max</sub></div>
+        <div class="f-desc">A — отделителна работа; E_k,max = ½mv²_max — максимална кинетична енергия на фотоелектрон</div>
+      </div>
+      <div class="formula-card">
+        <div class="f-name">Импулс на фотон</div>
+        <div class="f-expr">p = h / λ = E / c</div>
+        <div class="f-desc">p — импулс; λ — дължина на вълната; E — енергия на фотона</div>
+      </div>
+    `,
+    tasks: [
+      {
+        type: 'numeric',
+        question: 'Фотон с дължина на вълната λ = 500 nm пада върху метал с отделителна работа A = 2 eV. Колко eV е максималната кинетична енергия на фотоелектрон? (h = 6,63·10⁻³⁴ J·s, 1 eV = 1,6·10⁻¹⁹ J, закръглете до 1 знак)',
+        answer: 0.5,
+        tolerance: 0.1,
+        solution: 'E_фотон = hc/λ = (6,63·10⁻³⁴ · 3·10⁸) / (500·10⁻⁹)\nE = 1,989·10⁻²⁵ / 5·10⁻⁷ = 3,978·10⁻¹⁹ J\nE = 3,978·10⁻¹⁹ / 1,6·10⁻¹⁹ ≈ 2,49 eV\n\nE_k = E - A = 2,49 - 2,0 = 0,49 ≈ 0,5 eV'
+      },
+      {
+        type: 'quiz',
+        question: 'Кой учен обяснил фотоефекта с помощта на фотони?',
+        options: ['Исак Нютон', 'Макс Планк', 'Алберт Айнщайн', 'Нилс Бор'],
+        correct: 2,
+        explanation: 'Алберт Айнщайн обяснил фотоефекта през 1905 г., като приложил идеята на Планк за квантуване на енергията към светлината. За това получил Нобелова награда през 1921 г.'
+      },
+      {
+        type: 'quiz',
+        question: 'Два фотона — единият от червена (λ = 700 nm), другият от виолетова (λ = 400 nm) светлина. Кой от тях има по-голяма енергия?',
+        options: ['Червеният', 'Виолетовият', 'Имат еднаква енергия', 'Зависи от интензивността'],
+        correct: 1,
+        explanation: 'От E = hc/λ: по-малка дължина на вълната → по-голяма енергия. Виолетовият фотон (λ = 400 nm) има по-голяма енергия от червения (λ = 700 nm).'
+      }
+    ]
+  }
+];
+
+// ===== STATE =====
+let completed = JSON.parse(localStorage.getItem('phys_light_done') || '[]');
+
+// ===== RENDER MAIN SCREEN =====
+function renderMain() {
+  const grid = document.getElementById('topicsGrid');
+  grid.innerHTML = topics.map(t => `
+    <div class="topic-card ${completed.includes(t.id)?'completed':''}" onclick="openTopic(${t.id})">
+      <div class="topic-icon ${t.iconClass}">${t.icon}</div>
+      <div class="topic-info">
+        <div class="topic-title">${t.title}</div>
+        <div class="topic-desc">${t.desc}</div>
+      </div>
+    </div>
+  `).join('');
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = (completed.length / topics.length) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${completed.length} / ${topics.length} теми`;
+  // Easter egg trigger: all complete
+  if (completed.length === topics.length) {
+    setTimeout(() => {
+      document.getElementById('easterEgg').classList.add('visible');
+    }, 600);
+  }
+}
+
+function closeEgg() {
+  document.getElementById('easterEgg').classList.remove('visible');
+}
+
+// ===== OPEN TOPIC =====
+function openTopic(id) {
+  const t = topics[id];
+  document.getElementById('mainScreen').style.display = 'none';
+
+  const container = document.getElementById('topicPages');
+  container.innerHTML = `
+    <div class="topic-page active" id="topicPage_${id}">
+      <div class="topic-header">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <h2>${t.title}</h2>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(${id}, 'theory', this)">Теория</button>
+        <button class="tab-btn" onclick="switchTab(${id}, 'formulas', this)">Формули</button>
+        <button class="tab-btn" onclick="switchTab(${id}, 'tasks', this)">Задачи</button>
+      </div>
+
+      <div class="tab-content active" id="tab_theory_${id}">
+        ${t.theory}
+      </div>
+
+      <div class="tab-content" id="tab_formulas_${id}">
+        ${t.formulas}
+      </div>
+
+      <div class="tab-content" id="tab_tasks_${id}">
+        ${renderTasks(t.tasks, id)}
+        <button class="mark-done-btn ${completed.includes(id)?'done':''}" id="doneBtn_${id}" onclick="markDone(${id})">
+          ${completed.includes(id) ? '✓ Темата е маркирана' : 'Маркирай като премината ✓'}
+        </button>
+      </div>
+    </div>
+  `;
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  document.getElementById('topicPages').innerHTML = '';
+  document.getElementById('mainScreen').style.display = 'block';
+  renderMain();
+  window.scrollTo(0, 0);
+}
+
+function switchTab(id, tab, btn) {
+  document.querySelectorAll(`#topicPage_${id} .tab-btn`).forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll(`#topicPage_${id} .tab-content`).forEach(c => c.classList.remove('active'));
+  document.getElementById(`tab_${tab}_${id}`).classList.add('active');
+}
+
+// ===== RENDER TASKS =====
+function renderTasks(tasks, topicId) {
+  return tasks.map((task, i) => {
+    const uid = `t${topicId}_q${i}`;
+    if (task.type === 'quiz') {
+      return `
+        <div class="task-block">
+          <div class="task-label">Въпрос ${i+1}</div>
+          <p>${task.question}</p>
+          <div class="quiz-options" id="opts_${uid}">
+            ${task.options.map((opt, j) => `
+              <div class="quiz-opt" onclick="checkQuiz('${uid}', ${j}, ${task.correct})">${opt}</div>
+            `).join('')}
+          </div>
+          <div class="quiz-explanation" id="expl_${uid}">${task.explanation}</div>
+        </div>
+      `;
+    } else if (task.type === 'numeric') {
+      return `
+        <div class="task-block">
+          <div class="task-label">Задача ${i+1}</div>
+          <p>${task.question}</p>
+          <div class="task-input-row">
+            <input class="task-input" type="number" step="any" id="input_${uid}" placeholder="Въведете отговор">
+            <button class="task-check-btn" onclick="checkNumeric('${uid}', ${task.answer}, ${task.tolerance})">Провери</button>
+          </div>
+          <div class="task-result" id="result_${uid}"></div>
+          <button class="solution-toggle" onclick="toggleSolution('${uid}')">Покажи решение</button>
+          <div class="solution-body" id="sol_${uid}">${task.solution.replace(/\n/g,'<br>')}</div>
+        </div>
+      `;
+    }
+  }).join('');
+}
+
+// ===== QUIZ LOGIC =====
+function checkQuiz(uid, selected, correct) {
+  const container = document.getElementById('opts_' + uid);
+  const opts = container.querySelectorAll('.quiz-opt');
+  // Prevent re-answering
+  if (container.dataset.answered) return;
+  container.dataset.answered = 'true';
+
+  opts.forEach((opt, j) => {
+    if (j === correct) opt.classList.add('correct');
+    if (j === selected && j !== correct) opt.classList.add('wrong');
+  });
+  document.getElementById('expl_' + uid).classList.add('visible');
+}
+
+// ===== NUMERIC LOGIC =====
+function checkNumeric(uid, answer, tolerance) {
+  const input = document.getElementById('input_' + uid);
+  const result = document.getElementById('result_' + uid);
+  const val = parseFloat(input.value);
+
+  if (isNaN(val)) {
+    result.textContent = 'Моля, въведете число.';
+    result.className = 'task-result wrong';
+    return;
+  }
+
+  if (Math.abs(val - answer) <= tolerance) {
+    result.textContent = '✓ Правилно!';
+    result.className = 'task-result correct';
+  } else {
+    result.textContent = '✗ Не е правилно. Опитайте отново или вижте решението.';
+    result.className = 'task-result wrong';
+  }
+}
+
+function toggleSolution(uid) {
+  document.getElementById('sol_' + uid).classList.toggle('visible');
+}
+
+// ===== MARK DONE =====
+function markDone(id) {
+  if (!completed.includes(id)) {
+    completed.push(id);
+  } else {
+    completed = completed.filter(x => x !== id);
+  }
+  localStorage.setItem('phys_light_done', JSON.stringify(completed));
+  const btn = document.getElementById('doneBtn_' + id);
+  if (completed.includes(id)) {
+    btn.textContent = '✓ Темата е маркирана';
+    btn.classList.add('done');
+  } else {
+    btn.textContent = 'Маркирай като премината ✓';
+    btn.classList.remove('done');
+  }
+}
+
+// ===== INIT =====
+renderMain();
+</script>
+</body>
+</html>
